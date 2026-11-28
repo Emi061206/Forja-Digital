@@ -94,22 +94,30 @@ export function ContactForm() {
       let response: Response;
 
       if (web3FormsKey) {
+        const formData = new FormData();
+        formData.append("access_key", web3FormsKey);
+        formData.append(
+          "subject",
+          `[Forja Digital · ${values.reason}] Mensaje de ${values.name.trim()}`
+        );
+        formData.append("from_name", values.name.trim());
+        formData.append("name", values.name.trim());
+        formData.append("email", values.email.trim());
+        formData.append("reason", values.reason);
+        formData.append("message", values.message.trim());
+        if (values.honeypot.trim()) {
+          formData.append("botcheck", values.honeypot.trim());
+        }
+
         response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            access_key: web3FormsKey,
-            subject: `[Forja Digital · ${values.reason}] Mensaje de ${values.name.trim()}`,
-            from_name: values.name.trim(),
-            email: values.email.trim(),
-            reason: values.reason,
-            message: values.message.trim(),
-            botcheck: values.honeypot,
-          }),
+          body: formData,
         });
+
+        const data = (await response.json()) as { success?: boolean };
+        if (!response.ok || !data.success) {
+          throw new Error("Respuesta no satisfactoria de Web3Forms.");
+        }
       } else {
         response = await fetch(formspreeEndpoint, {
           method: "POST",
@@ -124,10 +132,10 @@ export function ContactForm() {
             message: values.message.trim(),
           }),
         });
-      }
 
-      if (!response.ok) {
-        throw new Error("Respuesta no satisfactoria del servicio de formularios.");
+        if (!response.ok) {
+          throw new Error("Respuesta no satisfactoria del servicio de formularios.");
+        }
       }
 
       setStatus("success");
