@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ============================================================================
+   SISTEMA DE DISEÑO OFICIAL — FORJA DIGITAL
+   Basado estrictamente en la identidad visual oficial y su logotipo.
+   ============================================================================ */
+
+@theme {
+  /* Paleta oficial */
+  --color-forja-black: #050505;
+  --color-forja-obsidian: #0B0B0B;
+  --color-forja-surface: #181818;
+  --color-forja-border: #262629;
+  --color-forja-neon: #39FF14;
+  --color-forja-neon-dim: #28B80E;
+  --color-forja-white: #FFFFFF;
+  --color-forja-muted: #A1A1AA;
+
+  /* Tipografías (auto-hospedadas mediante Fontsource para velocidad y privacidad) */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--color-forja-black);
+    color: var(--color-forja-white);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-forja-black);
+    color: var(--color-forja-white);
+    overflow-x: hidden;
+  }
+
+  /* Selección de texto acorde a la marca */
+  ::selection {
+    background-color: rgba(57, 255, 20, 0.22);
+    color: #ffffff;
+  }
+
+  /* Focus visible accesible para navegación con teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-forja-neon);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Patrón geométrico discreto inspirado en pistas de circuito del logotipo */
+.bg-circuit-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Línea divisoria sutil inspirada en trazas electrónicas */
+.circuit-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(57, 255, 20, 0.35) 50%,
+    transparent 100%
+  );
+}
+
+/* Animación de entrada suave (desactivada automáticamente con prefers-reduced-motion) */
+@keyframes forja-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: forja-fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Estilos editoriales para bloques de código generados por Shiki + rehype-pretty-code */
+[data-rehype-pretty-code-figure] {
+  margin: 1.75rem 0;
+}
+
+[data-rehype-pretty-code-figure] pre {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  background-color: #0B0B0B !important;
+}
+
+[data-rehype-pretty-code-figure] code {
+  display: grid;
+  font-family: var(--font-mono);
+}
+
+[data-rehype-pretty-code-figure] [data-line] {
+  padding: 0 0.25rem;
+}
+
+/* Respeto estricto a usuarios que solicitan reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

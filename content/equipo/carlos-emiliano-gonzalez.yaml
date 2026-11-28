@@ -1,0 +1,38 @@
+name: "Carlos Emiliano Gonzalez Lopez"
+role: "Fundador · Ciencia de Datos y Desarrollo Web."
+order: 1
+bio: >-
+  Fundador de Forja Digital y estudiante de Ciencia de Datos para Negocios.
+  Combino el enfoque analítico con el desarrollo web moderno para crear páginas
+  rápidas y funcionales para negocios locales, apoyar a estudiantes en proyectos
+  web, compartir repositorios open source documentados paso a paso y ofrecer
+  servicios de respaldo y rescate de datos. Enfocado en soluciones modulares,
+  limpias y escalables.
+specialties:
+  - Desarrollo Web y Landing Pages para Negocios
+  - Asesoría y Proyectos Web para Estudiantes
+  - Proyectos Open Source Documentados por Partes
+  - Análisis de Datos y Soluciones Modulares
+technologies:
+  - HTML
+  - CSS
+  - JavaScript
+  - React
+  - PHP
+  - Python
+  - SQL
+  - MongoDB
+  - Git
+  - GitHub
+  - Netlify
+  - R
+  - Firebase
+github: "https://github.com/Emi061206"
+instagram: "https://www.instagram.com/forj_adigital"
+tiktok: "https://www.tiktok.com/@forja.digital3"
+additionalLinks:
+  - label: "Bitácora Escolar LCDN"
+    url: "https://bitacora-lcdn-gam.netlify.app"
+  - label: "DataChallenge"
+    url: "https://datachallenge.netlify.app"
+isDemo: false

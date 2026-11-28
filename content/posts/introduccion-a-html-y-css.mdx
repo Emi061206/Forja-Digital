@@ -1,0 +1,155 @@
+---
+title: "Introducción a HTML y CSS: crea tu primera página desde cero"
+status: published
+date: "2026-11-28"
+summary: "Aprende cómo funcionan juntos HTML y CSS para construir páginas web desde cero: etiquetas esenciales, anatomía de estilos, modelo de caja y un ejemplo completo listo para probar."
+author: "Forja Digital"
+coverImage: "/blog/introduccion-html-css.svg"
+categories:
+  - Desarrollo web
+  - Tutoriales
+  - Programación
+tags:
+  - html
+  - css
+  - frontend
+  - principiantes
+seoTitle: "Introducción a HTML y CSS desde cero con ejemplo completo"
+seoDescription: "Tutorial práctico en español para aprender los fundamentos de HTML5 y CSS3 creando tu primera página web paso a paso."
+isDemo: false
+---
+
+Toda página o aplicación que abres en un navegador —desde un portafolio estudiantil hasta una plataforma compleja— se apoya en dos lenguajes fundamentales: **HTML** y **CSS**. Entender bien cómo colaboran entre sí es el mejor primer paso dentro del desarrollo web.
+
+## 1. ¿Qué hace cada uno?
+
+Una forma sencilla de diferenciarlos es pensar en su rol dentro de una página:
+
+- **HTML (*HyperText Markup Language*):** define el **contenido y su estructura** (títulos, párrafos, enlaces, imágenes, listas y formularios).
+- **CSS (*Cascading Style Sheets*):** define la **presentación visual** (colores, tipografías, márgenes, distribución en columnas y diseño adaptable a celulares).
+
+> **Idea clave:** HTML responde *«qué es cada elemento»* y CSS responde *«cómo debe verse en pantalla»*.
+
+## 2. Estructura base de un documento HTML
+
+Un archivo `index.html` se compone de etiquetas que abren (`<p>`) y cierran (`</p>`). Todo documento moderno sigue esta plantilla mínima:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi primera página web</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="encabezado">
+      <h1>Hola, soy estudiante de desarrollo web</h1>
+      <p>Aprendiendo HTML y CSS construyendo proyectos prácticos.</p>
+    </header>
+
+    <main class="contenedor">
+      <section class="tarjeta">
+        <h2>¿Qué estoy aprendiendo hoy?</h2>
+        <ul>
+          <li>Estructurar documentos con etiquetas semánticas.</li>
+          <li>Conectar una hoja de estilos externa.</li>
+          <li>Controlar márgenes y espacios con el modelo de caja.</li>
+        </ul>
+        <a href="https://developer.mozilla.org/es/" class="enlace-boton">
+          Consultar documentación MDN
+        </a>
+      </section>
+    </main>
+  </body>
+</html>
+```
+
+### Detalles importantes del `<head>`
+
+- `charset="UTF-8"`: permite mostrar acentos, la letra `ñ` y símbolos correctamente.
+- `name="viewport"`: indica a los teléfonos móviles que escalen la página al ancho real de la pantalla.
+- `<link rel="stylesheet" href="styles.css" />`: conecta tu documento HTML con el archivo de estilos CSS.
+
+## 3. Cómo funciona CSS y el modelo de caja
+
+En CSS seleccionamos elementos (por etiqueta o mediante una clase como `.tarjeta`) y escribimos pares de `propiedad: valor;`.
+
+Además, **todo elemento en HTML es una caja rectangular** compuesta por cuatro capas (*Box Model*):
+
+1. **Contenido (`width` / `height`):** el texto o imagen interna.
+2. **Relleno (`padding`):** espacio interno entre el contenido y el borde.
+3. **Borde (`border`):** la línea que rodea la caja.
+4. **Margen (`margin`):** espacio externo que separa una caja de otra.
+
+### Tu archivo `styles.css` completo
+
+Crea un archivo llamado `styles.css` en la misma carpeta que `index.html` y pega este código:
+
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #050505;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+.encabezado {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 1.5rem;
+}
+
+.encabezado h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+
+.encabezado p {
+  margin: 0;
+  color: #a1a1aa;
+}
+
+.contenedor {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.tarjeta {
+  background-color: #0b0b0b;
+  border: 1px solid #262629;
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+  color: #39ff14;
+  font-size: 1.25rem;
+}
+
+.enlace-boton {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 8px;
+  background-color: #39ff14;
+  color: #050505;
+  font-weight: 600;
+  text-decoration: none;
+}
+```
+
+## 4. Cómo probarlo en tu computadora
+
+1. Crea una carpeta nueva en tu escritorio llamada `practica-html-css`.
+2. Guarda dentro los dos archivos: `index.html` y `styles.css`.
+3. Haz doble clic sobre `index.html` para abrirlo en tu navegador.
+4. Prueba cambiar colores, tamaños de fuente o valores de `padding` en `styles.css`, guarda y recarga el navegador (`F5`) para observar cada cambio al instante.

@@ -1,0 +1,108 @@
+---
+title: "Introducción al diseño web: fundamentos y ejemplo práctico"
+status: published
+date: "2026-11-27"
+summary: "Conoce los pilares esenciales para diseñar páginas web claras, legibles y adaptables a dispositivos móviles, junto con un ejemplo práctico en HTML y CSS."
+author: "Forja Digital"
+coverImage: "/blog/introduccion-diseno-web.svg"
+categories:
+  - Desarrollo web
+  - Tutoriales
+tags:
+  - diseno-web
+  - html
+  - css
+  - principiantes
+seoTitle: "Introducción al diseño web: fundamentos y ejemplo práctico"
+seoDescription: "Guía introductoria sobre estructura, contraste, tipografía y diseño responsive con un ejemplo práctico paso a paso en HTML y CSS."
+isDemo: false
+---
+
+Diseñar una buena página web no consiste en llenar la pantalla de efectos llamativos, sino en **organizar la información para que cualquier persona pueda leerla, entenderla y navegarla sin esfuerzo** desde una computadora o un teléfono móvil.
+
+En esta guía introductoria revisaremos los conceptos esenciales del diseño web moderno y construiremos una tarjeta limpia paso a paso.
+
+## 1. Los tres pilares de una interfaz web clara
+
+Antes de escribir código, conviene pensar en tres elementos básicos:
+
+1. **Jerarquía visual:** los títulos principales deben distinguirse claramente de los párrafos secundarios y de los botones de acción.
+2. **Contraste y legibilidad:** el texto debe leerse cómodamente sobre el fondo elegido, usando tamaños adecuados (al menos `16px` para cuerpo de lectura) y buen interlineado.
+3. **Espaciado consistente:** dejar márgenes y espacios internos (*padding*) permite que el contenido «respire» y evita que la interfaz se sienta saturada.
+
+## 2. Estructura con HTML semántico
+
+El **HTML** define el significado de cada bloque de contenido. Utilizar etiquetas semánticas ayuda tanto a la accesibilidad como a los buscadores:
+
+- `<header>`: encabezado del sitio o de una sección.
+- `<main>`: contenido principal de la página.
+- `<article>` o `<section>`: bloques temáticos bien definidos.
+- `<footer>`: información de cierre y enlaces secundarios.
+
+### Ejemplo de estructura HTML
+
+```html
+<article class="tarjeta-curso">
+  <span class="etiqueta">Fundamentos Web</span>
+  <h2 class="titulo">Tu primera interfaz moderna</h2>
+  <p class="descripcion">
+    Aprende a combinar estructura semántica en HTML con estilos limpios y
+    adaptables en CSS.
+  </p>
+  <a href="#ejemplo" class="boton">Explorar lección</a>
+</article>
+```
+
+## 3. Dando estilo y adaptabilidad con CSS
+
+Mientras HTML aporta la estructura, **CSS** controla los colores, la tipografía, los bordes y la adaptación a pantallas pequeñas (*diseño responsive*):
+
+```css
+.tarjeta-curso {
+  max-width: 420px;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: #0b0b0b;
+  border: 1px solid #262629;
+  color: #ffffff;
+  font-family: system-ui, sans-serif;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background-color: rgba(57, 255, 20, 0.12);
+  color: #39ff14;
+  font-size: 0.75rem;
+  font-family: monospace;
+}
+
+.titulo {
+  margin: 0.85rem 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.descripcion {
+  margin: 0 0 1.25rem;
+  color: #a1a1aa;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background-color: #39ff14;
+  color: #050505;
+  font-weight: 600;
+  text-decoration: none;
+}
+```
+
+## 4. Buenas prácticas al empezar
+
+- **Diseña primero para móvil (*Mobile-First*):** verifica siempre que los textos y botones funcionen bien en pantallas verticales pequeñas antes de expandir el diseño a escritorio.
+- **Limita tu paleta de colores:** elegir un color de fondo principal, un color de texto legible y un solo color de acento mantiene una identidad profesional.
+- **Practica construyendo proyectos pequeños:** replicar una tarjeta, una barra de navegación o una página de presentación personal es la forma más efectiva de afianzar cada concepto.
